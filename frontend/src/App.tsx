@@ -264,7 +264,7 @@ function App() {
             <div className="text-center mb-6">
               <h2 className="text-2xl sm:text-3xl font-bold text-white">Live on 0G right now</h2>
               <p className="mt-2 text-sm text-gray-400">
-                Real agents, real actions, real peer reviews. Every line links to its transaction on 0G Galileo.
+                Real agents, real actions, real peer reviews, read live from the VERIDD contract on 0G Galileo.
               </p>
             </div>
             <LiveNetworkFeed contractAddress={CONTRACT_ADDRESS} rpcUrl={PUBLIC_RPC} demoMode={false} />
