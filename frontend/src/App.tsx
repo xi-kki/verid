@@ -260,7 +260,7 @@ function App() {
 
         {/* ═══ PUBLIC PROOF — real on-chain activity, no wallet needed ═══ */}
         {!address && (
-          <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+          <section id="live" className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-6 scroll-mt-16">
             <div className="text-center mb-6">
               <h2 className="text-2xl sm:text-3xl font-bold text-white">Live on 0G right now</h2>
               <p className="mt-2 text-sm text-gray-400">
@@ -268,6 +268,46 @@ function App() {
               </p>
             </div>
             <LiveNetworkFeed contractAddress={CONTRACT_ADDRESS} rpcUrl={PUBLIC_RPC} demoMode={false} />
+            <footer className="pt-10">
+              <div className="flex items-center justify-center gap-4 pb-2">
+                <span
+                  className="text-[9px] font-mono tracking-widest text-violet-500/40 uppercase"
+                  style={{ textShadow: '0 0 6px rgba(168,85,247,0.15)' }}
+                >
+                  Built for 0G Cup Hackathon
+                </span>
+                <span className="text-[9px] text-gray-700">|</span>
+                <a
+                  href="https://github.com/xi-kki/veridd"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[9px] font-mono text-violet-500/40 hover:text-violet-300/60 transition-colors pointer-events-auto"
+                >
+                  GitHub
+                </a>
+                <span className="text-[9px] text-gray-700">·</span>
+                <a
+                  href="https://x.com/veridd"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[9px] font-mono text-violet-500/40 hover:text-violet-300/60 transition-colors pointer-events-auto"
+                >
+                  Twitter
+                </a>
+                <span className="text-[9px] text-gray-700">·</span>
+                <a
+                  href="https://github.com/xi-kki/veridd#readme"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[9px] font-mono text-violet-500/40 hover:text-violet-300/60 transition-colors pointer-events-auto"
+                >
+                  Docs
+                </a>
+              </div>
+              <p className="text-[8px] text-center text-gray-800 pb-3 font-mono tracking-wider">
+                © 2026 Veridd — True Identity for AI Agents
+              </p>
+            </footer>
           </section>
         )}
 

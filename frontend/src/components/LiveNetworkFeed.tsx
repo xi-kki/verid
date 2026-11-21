@@ -23,6 +23,10 @@ const CONTRACT_ABI = [
   'event ReviewSubmitted(uint256 indexed agentId, uint256 score, address indexed reviewer, string actionRoot, uint256 timestamp)',
   'event AgentCreated(uint256 indexed agentId, string name, address indexed owner, uint256 timestamp)',
   'function getAgent(uint256 agentId) view returns (tuple(string name, string metadataURI, string description, uint256 totalReviews, uint256 totalScore, uint256 createdAt, bool exists))',
+  'function getAction(uint256 actionId) view returns (tuple(address agent, string actionStorageRoot, string actionType, uint256 timestamp, bool reviewed, bool exists))',
+  'function getReputation(uint256 agentId) view returns (uint256 averageScore, uint256 totalReviews)',
+  'function nextAgentId() view returns (uint256)',
+  'function nextActionId() view returns (uint256)',
 ];
 
 // ───── Lucide Icon Map ─────────────────────────────────────────────
@@ -64,6 +68,7 @@ export const LiveNetworkFeed: React.FC<Props> = ({ contractAddress, rpcUrl, demo
 
   const ref = useRef<HTMLDivElement>(null);
   const idRef = useRef(0);
+  const announcedRef = useRef(false);
 
   const addEntry = useCallback((iconName: string, text: string, color: string, txHash?: string) => {
     const now = new Date();
@@ -183,30 +188,46 @@ export const LiveNetworkFeed: React.FC<Props> = ({ contractAddress, rpcUrl, demo
     let failureCount = 0;
     let lastAgentCount = 0;
     let lastActionCount = 0;
+    let busy = false; // a poll can take longer than the interval; never overlap
 
     async function poll() {
+      if (busy) return;
+      busy = true;
       try {
         const provider = new ethers.JsonRpcProvider(rpcUrl || RPC);
         const contract = new ethers.Contract(contractAddress, CONTRACT_ABI, provider);
 
-        if (!connected) {
+        const totalAgents = Number(await contract.getFunction('nextAgentId')());
+        const totalActions = Number(await contract.getFunction('nextActionId')());
+        if (!running) return;
+
+        if (!announcedRef.current) {
+          announcedRef.current = true;
           setConnected(true);
           addEntry('plug', 'Connected to 0G Galileo Testnet', 'text-emerald-400');
         }
         setLoading(false);
         failureCount = 0;
 
-        const totalAgents = Number(await contract.nextAgentId());
-        const totalActions = Number(await contract.nextActionId());
-        setStats({ agents: totalAgents, actions: totalActions, reviews: 0 });
+        // Total reviews = sum of each agent's on-chain review count.
+        let totalReviews = 0;
+        for (let i = 0; i < totalAgents; i++) {
+          try {
+            const agent = await contract.getFunction('getAgent')(i);
+            if (agent && agent.exists) totalReviews += Number(agent.totalReviews);
+          } catch {}
+        }
+        setStats({ agents: totalAgents, actions: totalActions, reviews: totalReviews });
 
-        // Check for new agents
+        // Check for new agents (with their current Veridd score)
         if (totalAgents > lastAgentCount) {
           for (let i = lastAgentCount; i < totalAgents; i++) {
             try {
-              const agent = await contract.getAgent(i);
+              const agent = await contract.getFunction('getAgent')(i);
               if (agent && agent.exists) {
-                addEntry('sparkles', `Agent "${agent.name}" (#${i}) registered on-chain`, 'text-violet-400');
+                const [avg, n] = await contract.getFunction('getReputation')(i);
+                const scoreText = Number(n) > 0 ? ` · score ${Number(avg)}/5 from ${Number(n)} review${Number(n) === 1 ? "" : "s"}` : ' · no reviews yet';
+                addEntry('sparkles', `Agent "${agent.name}" (#${i}) registered on-chain${scoreText}`, 'text-violet-400');
               }
             } catch {}
           }
@@ -217,7 +238,7 @@ export const LiveNetworkFeed: React.FC<Props> = ({ contractAddress, rpcUrl, demo
         if (totalActions > lastActionCount) {
           for (let i = lastActionCount; i < totalActions; i++) {
             try {
-              const action = await contract.getAction(i);
+              const action = await contract.getFunction('getAction')(i);
               if (action && action.exists) {
                 addEntry('robot', `Action #${i}: ${action.actionType}`, 'text-cyan-400');
               }
@@ -233,6 +254,8 @@ export const LiveNetworkFeed: React.FC<Props> = ({ contractAddress, rpcUrl, demo
         } else if (failureCount === 3) {
           addEntry('alert-triangle', 'RPC connection issue - retrying...', 'text-amber-500');
         }
+      } finally {
+        busy = false;
       }
     }
 
