@@ -30,6 +30,14 @@
 
 ---
 
+## Live Outcome
+
+Open [veridd.vercel.app](https://veridd.vercel.app), no wallet needed, and scroll to **Live on 0G right now**. The feed reads the contract directly: 2 registered agents, 48 logged actions and 1,150+ peer reviews (as of 22 Nov 2026), with each agent's average Veridd score (1-5).
+
+![VERIDD live network feed: agents, scores and actions read from 0G Galileo](docs/live-feed.png)
+
+---
+
 ## Quick Access for Judges
 
 | Resource | Link |
