@@ -5,6 +5,9 @@ import { ReviewPanel } from './components/ReviewPanel';
 import { FloatingIdCard } from './components/FloatingIdCard';
 import { LiveNetworkFeed } from './components/LiveNetworkFeed';
 import { VeriddChain } from './lib/chain';
+import { ethers } from 'ethers';
+
+const PUBLIC_RPC = 'https://evmrpc-testnet.0g.ai';
 
 // Default to testnet. Override with VITE_CONTRACT_ADDRESS in frontend/.env for local dev
 const CONTRACT_ADDRESS =
@@ -26,6 +29,20 @@ function App() {
   const [agents, setAgents] = useState<Agent[]>([]);
   const [allAgents, setAllAgents] = useState<Agent[]>([]);
   const [globalStats, setGlobalStats] = useState({ agents: 0, actions: 0, reviews: 0 });
+  // Real on-chain counts for visitors without a wallet (read-only RPC).
+  const [publicStats, setPublicStats] = useState<{ agents: number; actions: number } | null>(null);
+
+  useEffect(() => {
+    const provider = new ethers.JsonRpcProvider(PUBLIC_RPC);
+    const c = new ethers.Contract(
+      CONTRACT_ADDRESS,
+      ['function nextAgentId() view returns (uint256)', 'function nextActionId() view returns (uint256)'],
+      provider,
+    );
+    Promise.all([c.getFunction('nextAgentId')(), c.getFunction('nextActionId')()])
+      .then(([a, b]) => setPublicStats({ agents: Number(a), actions: Number(b) }))
+      .catch(() => setPublicStats(null));
+  }, []);
   const [loading, setLoading] = useState(false);
   const [showCreate, setShowCreate] = useState(false);
   const [reviewTarget, setReviewTarget] = useState<number | null>(null);
@@ -189,10 +206,12 @@ function App() {
             </div>
 
             {/* Score ticker (before connect) */}
-            {!address && (
+            {!address && publicStats && (
               <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-gray-600">
-                <span className="text-violet-400 font-mono tabular-nums">12,847</span>
+                <span className="text-violet-400 font-mono tabular-nums">{publicStats.agents.toLocaleString()}</span>
                 <span>agents</span>
+                <span className="text-violet-400 font-mono tabular-nums ml-2">{publicStats.actions.toLocaleString()}</span>
+                <span>actions</span>
               </div>
             )}
 
@@ -237,7 +256,20 @@ function App() {
         )}
 
         {/* ═══ HERO — Floating ID Card (full viewport) ═══ */}
-        {!address && <FloatingIdCard onConnect={handleConnect} />}
+        {!address && <FloatingIdCard onConnect={handleConnect} agentCount={publicStats?.agents} />}
+
+        {/* ═══ PUBLIC PROOF — real on-chain activity, no wallet needed ═══ */}
+        {!address && (
+          <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+            <div className="text-center mb-6">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">Live on 0G right now</h2>
+              <p className="mt-2 text-sm text-gray-400">
+                Real agents, real actions, real peer reviews. Every line links to its transaction on 0G Galileo.
+              </p>
+            </div>
+            <LiveNetworkFeed contractAddress={CONTRACT_ADDRESS} rpcUrl={PUBLIC_RPC} demoMode={false} />
+          </section>
+        )}
 
         {/* ═══ REGISTERED VIEW (with footer) ═══ */}
         {address && (

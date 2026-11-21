@@ -5,6 +5,8 @@ import { MissionTerminal } from './MissionTerminal';
 
 interface Props {
   onConnect: () => void;
+  /** Real registered-agent count from chain; ticker hidden when unknown. */
+  agentCount?: number;
 }
 
 const HOVER_THRESHOLD = 4;
@@ -16,7 +18,7 @@ const REPEL_STRENGTH = 0.45; // Strong dodge — card really runs away
  * Floating VERIDD Identity Card — superhero physics, 8-hover mechanic,
  * rocket cursor, space background. Core hero component for VERIDD landing.
  */
-export const FloatingIdCard: React.FC<Props> = ({ onConnect }) => {
+export const FloatingIdCard: React.FC<Props> = ({ onConnect, agentCount }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>(0);
   const velRef = useRef({ x: 0, y: 0 });
@@ -318,9 +320,10 @@ export const FloatingIdCard: React.FC<Props> = ({ onConnect }) => {
           .filter((f) => f.opacity > 0.01),
       );
 
-      if (connecting) {
+      const target = agentCount ?? 0;
+      if (connecting && target > 0) {
         setTickerValue((prev) =>
-          prev < 12847 ? Math.min(prev + Math.floor((12847 - prev) / 40) + 1, 12847) : prev,
+          prev < target ? Math.min(prev + Math.floor((target - prev) / 40) + 1, target) : prev,
         );
       }
 
@@ -331,7 +334,7 @@ export const FloatingIdCard: React.FC<Props> = ({ onConnect }) => {
       running = false;
       cancelAnimationFrame(rafRef.current);
     };
-  }, [caught, connecting, mouseOnScreen, cursorPos.x, cursorPos.y]);
+  }, [caught, connecting, mouseOnScreen, cursorPos.x, cursorPos.y, agentCount]);
 
   // ───── Connect handler ───────────────────────────────────────────────
   const handleConnect = useCallback(() => {
@@ -643,7 +646,7 @@ export const FloatingIdCard: React.FC<Props> = ({ onConnect }) => {
       </div>
 
       {/* Mission Terminal — intergalactic scrolling command-line */}
-      <MissionTerminal />
+      <MissionTerminal agentCount={agentCount} />
 
       {/* Footer — 0G Cup badge + social links */}
       <div className="absolute bottom-0 left-0 right-0 pointer-events-none">

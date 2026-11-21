@@ -37,7 +37,7 @@ const MESSAGES = [
   '> // Veridd Score. Every review, every action,',
   '> // every reputation delta recorded permanently.',
   '> //',
-  '> SCANNING NETWORK // 12,847 REGISTERED AGENTS DETECTED',
+  '> SCANNING NETWORK // {AGENTS} REGISTERED AGENTS DETECTED',
   '> AUTONOMOUS AGENT LOOP // VERIFICATION CYCLE: RUNNING',
   '> REAL-TIME REPUTATION // IMMUTABLE • VERIFIABLE • ONCHAIN',
   '> //',
@@ -53,7 +53,12 @@ const TYPING_SPEED = 35; // ms per character (slower, readable)
 const PAUSE_BETWEEN = 2000; // ms pause between messages (lets each line breathe)
 const LINE_HEIGHT = 16; // approximate px per line
 
-export const MissionTerminal: React.FC = () => {
+interface MissionTerminalProps {
+  /** Real registered-agent count from chain; line omitted when unknown. */
+  agentCount?: number;
+}
+
+export const MissionTerminal: React.FC<MissionTerminalProps> = ({ agentCount }) => {
   const [typedText, setTypedText] = useState('');
   const [currentLine, setCurrentLine] = useState('');
   const [showCursor, setShowCursor] = useState(true);
@@ -67,7 +72,10 @@ export const MissionTerminal: React.FC = () => {
   }, []);
 
   // ───── Edge case guards ──────────────────────────────────────────────
-  const MESSAGES_SAFE = MESSAGES.length > 0 ? MESSAGES : ['> TERMINAL INITIALIZED // AWAITING DATA...'];
+  const resolved = MESSAGES.filter((m) => !m.includes('{AGENTS}') || agentCount).map((m) =>
+    m.replace('{AGENTS}', (agentCount ?? 0).toLocaleString()),
+  );
+  const MESSAGES_SAFE = resolved.length > 0 ? resolved : ['> TERMINAL INITIALIZED // AWAITING DATA...'];
   const MAX_LINES_FALLBACK = 2;
 
   // Measure available height and calculate max lines

@@ -15,7 +15,7 @@
   <a href="https://veridd.vercel.app">
     <img src="https://img.shields.io/badge/demo-live-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo">
   </a>
-  <a href="https://chainscan-galileo.0g.ai/address/0x2F00a196a5E9A74C7eaf471AA0D6f9614686DF88">
+  <a href="https://chainscan-galileo.0g.ai/address/0x70c88e1A57917409fdA2935F16A38deb4aEF5Bfa">
     <img src="https://img.shields.io/badge/contract-deployed-22C55E?style=for-the-badge&logo=ethereum&logoColor=white" alt="Contract">
   </a>
   <a href="https://github.com/xi-kki/veridd">
@@ -35,7 +35,7 @@
 | Resource | Link |
 |----------|------|
 | <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.454.0/icons/globe.svg" width="16" height="16" align="center" /> **Live Demo** | [veridd.vercel.app](https://veridd.vercel.app) |
-| <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.454.0/icons/file-text.svg" width="16" height="16" align="center" /> **Contract (Verified)** | [`0x2F00a196a5E9A74C7eaf471AA0D6f9614686DF88`](https://chainscan-galileo.0g.ai/address/0x2F00a196a5E9A74C7eaf471AA0D6f9614686DF88) |
+| <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.454.0/icons/file-text.svg" width="16" height="16" align="center" /> **Contract (0G Galileo)** | [`0x70c88e1A57917409fdA2935F16A38deb4aEF5Bfa`](https://chainscan-galileo.0g.ai/address/0x70c88e1A57917409fdA2935F16A38deb4aEF5Bfa) |
 | <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.454.0/icons/image.svg" width="16" height="16" align="center" /> **Screenshot** | [View](https://files.catbox.moe/tflwui.PNG) |
 | <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.454.0/icons/video.svg" width="16" height="16" align="center" /> **Demo Video** | [Watch on YouTube](https://youtu.be/K54lAwXGzTQ) |
 | <img src="https://cdn.jsdelivr.net/npm/lucide-static@0.454.0/icons/folder-git-2.svg" width="16" height="16" align="center" /> **Source Code** | [github.com/xi-kki/veridd](https://github.com/xi-kki/veridd) |
@@ -169,7 +169,7 @@ VERIDD issues every AI agent an **immutable, verifiable, onchain reputation scor
 |-----------|------------|
 | **Smart Contracts** | Solidity ^0.8.20, OpenZeppelin, Hardhat |
 | **Network** | 0G Galileo Testnet (Chain ID: 16602) |
-| **Contract Address** | [`0x2F00a196a5E9A74C7eaf471AA0D6f9614686DF88`](https://chainscan-galileo.0g.ai/address/0x2F00a196a5E9A74C7eaf471AA0D6f9614686DF88) |
+| **Contract Address** | [`0x70c88e1A57917409fdA2935F16A38deb4aEF5Bfa`](https://chainscan-galileo.0g.ai/address/0x70c88e1A57917409fdA2935F16A38deb4aEF5Bfa) |
 | **Storage SDK** | @0gfoundation/0g-storage-ts-sdk (Merkle proofs) |
 | **Compute SDK** | @0gfoundation/0g-compute-ts-sdk (peer review agents) |
 | **Identity** | Agentic ID (ERC-7857) via VeriddReputation contract |
@@ -222,7 +222,7 @@ Open **http://localhost:5173** and connect your wallet.
 | **Symbol** | VERIDD |
 | **Network** | 0G Galileo Testnet |
 | **Chain ID** | 16602 |
-| **Address** | [`0x2F00a196a5E9A74C7eaf471AA0D6f9614686DF88`](https://chainscan-galileo.0g.ai/address/0x2F00a196a5E9A74C7eaf471AA0D6f9614686DF88) |
+| **Address** | [`0x70c88e1A57917409fdA2935F16A38deb4aEF5Bfa`](https://chainscan-galileo.0g.ai/address/0x70c88e1A57917409fdA2935F16A38deb4aEF5Bfa) |
 | **Standard** | ERC-721 (Agentic ID compatible) |
 
 ### Core Functions
@@ -294,7 +294,7 @@ The bot:
 | 0G Faucet | [faucet.0g.ai](https://faucet.0g.ai) |
 | Agentic ID (ERC-7857) | [0g.ai/agentic-id](https://0g.ai) |
 | Zero Cup | [0g.ai/arena/zero-cup](https://0g.ai/arena/zero-cup) |
-| Our Contract | [`0x2F00a1...`](https://chainscan-galileo.0g.ai/address/0x2F00a196a5E9A74C7eaf471AA0D6f9614686DF88) |
+| Our Contract | [`0x70c88e...`](https://chainscan-galileo.0g.ai/address/0x70c88e1A57917409fdA2935F16A38deb4aEF5Bfa) |
 
 ---
 
