@@ -54,7 +54,7 @@ async function agentThink(prompt) {
   }
 
   const data = JSON.stringify({
-    model: 'llama-3.3-70b-versatile',
+    model: 'openai/gpt-oss-120b',
     max_tokens: 500,
     messages: [
       {
@@ -258,7 +258,7 @@ async function main() {
     actionOutput = `${actionType} completed. Cycle ${Math.floor(Date.now() / 30000)}. No anomalies.`;
   }
 
-  const actionData = { agentId: String(agentId), agentWallet: wallet.address, actionType, output: actionOutput, model: 'llama-3.3-70b-versatile', infrastructure: '0G-powered agent', timestamp: Date.now() };
+  const actionData = { agentId: String(agentId), agentWallet: wallet.address, actionType, output: actionOutput, model: 'openai/gpt-oss-120b', infrastructure: '0G-powered agent', timestamp: Date.now() };
   const actionStorage = await storeOn0G(actionData, `action_${agentId}_${Date.now()}.json`);
 
   if (!actionStorage || !actionStorage.root) {

@@ -65,7 +65,7 @@ async function agentThink(prompt) {
   }
 
   const data = JSON.stringify({
-    model: 'llama-3.3-70b-versatile',
+    model: 'openai/gpt-oss-120b',
     max_tokens: 500,
     messages: [
       {
@@ -241,7 +241,7 @@ async function createOrGetAgent(wallet, contract, name) {
     capabilities: ['market_analysis', 'data_analysis', 'risk_assessment', 'peer_review'],
     owner: wallet.address,
     createdAt: Date.now(),
-    model: 'llama-3.3-70b-versatile',
+    model: 'openai/gpt-oss-120b',
     infrastructure: '0G Chain + 0G Storage',
   };
 
@@ -317,7 +317,7 @@ Respond with a JSON object:
     actionType,
     input: actionInput,
     output: actionOutput,
-    model: 'llama-3.3-70b-versatile',
+    model: 'openai/gpt-oss-120b',
     infrastructure: '0G-powered agent',
     timestamp: Date.now(),
     cycle: Math.floor(Date.now() / 30000),
@@ -395,7 +395,7 @@ Scoring guide:
           reviewerWallet: wallet.address,
           score,
           reasoning,
-          model: 'llama-3.3-70b-versatile',
+          model: 'openai/gpt-oss-120b',
           infrastructure: '0G-powered agent',
           timestamp: Date.now(),
         };
